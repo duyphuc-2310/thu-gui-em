@@ -138,7 +138,7 @@ export default function App() {
       )}
 
       <main
-        className={`relative z-20 flex min-h-dvh w-full items-center justify-center py-10 transition duration-300 ${
+        className={`relative z-20 flex min-h-dvh w-full items-center justify-center px-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] transition duration-300 sm:py-10 ${
           isBlurred ? 'blur-md' : ''
         }`}
       >

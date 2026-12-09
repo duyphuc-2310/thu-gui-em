@@ -11,8 +11,8 @@ export default function EnvelopeLock({ hint, onUnlock, error, isUnlocking }) {
   };
 
   return (
-    <section className="animate-fade-slide relative z-20 w-full max-w-md px-4">
-      <div className="relative overflow-hidden rounded-3xl border border-rose-100 bg-white/85 p-8 text-center shadow-[0_20px_50px_rgba(225,145,155,0.16)] backdrop-blur-md sm:p-10">
+    <section className="animate-fade-slide relative z-20 w-full max-w-md px-3 sm:px-4">
+      <div className="relative overflow-hidden rounded-3xl border border-rose-100 bg-white/85 p-6 text-center shadow-[0_20px_50px_rgba(225,145,155,0.16)] backdrop-blur-md sm:p-10">
         {/* Decorative top corner blossom */}
         <div className="pointer-events-none absolute -top-6 -right-6 h-24 w-24 rounded-full bg-rose-100/60 blur-xl" />
         <div className="pointer-events-none absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-amber-100/60 blur-xl" />
@@ -37,6 +37,7 @@ export default function EnvelopeLock({ hint, onUnlock, error, isUnlocking }) {
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
+            enterKeyHint="done"
             className="font-sans-ui w-full rounded-2xl border border-rose-200/80 bg-[#FFFDFB] px-4 py-3.5 text-center text-base text-[#3B2F2F] placeholder-rose-300 transition outline-none select-text focus:border-rose-400 focus:ring-4 focus:ring-rose-100"
             required
           />
