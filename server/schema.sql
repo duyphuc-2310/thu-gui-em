@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS gui_em
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE gui_em;
+
+CREATE TABLE IF NOT EXISTS passcodes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(64) NOT NULL UNIQUE,
+  note VARCHAR(255) DEFAULT '',
+  created_at BIGINT NOT NULL,
+  used_at BIGINT NULL
+);
