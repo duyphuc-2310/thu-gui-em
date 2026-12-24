@@ -43,28 +43,28 @@ export default function LetterReader({
         </div>
       </div>
 
-      {/* Main Christmas card */}
+      {/* Main pink Christmas letter card */}
       <article
         onClick={onNext}
-        className="relative flex min-h-[210px] w-full cursor-pointer touch-manipulation flex-col justify-center overflow-hidden rounded-[1.75rem] border border-amber-200/50 bg-[#FFFDF8]/93 px-5 py-9 shadow-[0_25px_75px_rgba(0,0,0,0.45)] ring-1 ring-white/60 backdrop-blur-xl transition duration-300 active:scale-[0.995] sm:min-h-[250px] sm:rounded-[2rem] sm:px-12 sm:py-15"
+        className="relative flex min-h-[210px] w-full cursor-pointer touch-manipulation flex-col justify-center overflow-hidden rounded-[1.75rem] border border-pink-200/80 bg-gradient-to-br from-[#FFF2F7]/95 via-[#FFE5F0]/95 to-[#FFD6E7]/95 px-5 py-9 shadow-[0_25px_75px_rgba(0,0,0,0.45)] ring-1 ring-white/70 backdrop-blur-xl transition duration-300 active:scale-[0.995] sm:min-h-[250px] sm:rounded-[2rem] sm:px-12 sm:py-15"
       >
-        {/* Subtle festive corner glows */}
-        <div className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-red-200/40 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-12 -left-12 h-32 w-32 rounded-full bg-emerald-200/35 blur-2xl" />
+        {/* Subtle festive pink corner glows */}
+        <div className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-rose-300/35 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-12 h-32 w-32 rounded-full bg-pink-300/35 blur-2xl" />
 
-        <div className="mb-4 flex justify-center text-emerald-700/80 sm:mb-5">
+        <div className="mb-4 flex justify-center text-rose-500/80 sm:mb-5">
           <TreePine className="h-5 w-5 stroke-[1.6]" />
         </div>
 
         <p
           key={currentIndex}
-          className="animate-text-bloom relative z-10 text-center text-[1.06rem] leading-[1.88] font-normal tracking-[0.01em] break-words whitespace-pre-line text-[#2C201E] sm:text-[1.26rem] sm:leading-[2]"
+          className="animate-text-bloom relative z-10 text-center text-[1.06rem] leading-[1.88] font-normal tracking-[0.01em] break-words whitespace-pre-line text-[#3D1D2B] sm:text-[1.26rem] sm:leading-[2]"
         >
           {segments[currentIndex]}
         </p>
 
         <div className="mt-5 flex justify-center sm:mt-6">
-          <span className="h-px w-14 bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
+          <span className="h-px w-14 bg-gradient-to-r from-transparent via-rose-400/70 to-transparent" />
         </div>
       </article>
 

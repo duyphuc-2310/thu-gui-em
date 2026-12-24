@@ -108,24 +108,24 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#1D3549_0%,_#112131_52%,_#09131D_100%)]">
-      {/* Warm Christmas ambient light orbs */}
+    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#3B1C32_0%,_#241122_52%,_#120812_100%)]">
+      {/* Warm pink & Christmas ambient light orbs */}
       <div
-        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-amber-400/15 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-pink-400/20 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed top-1/3 -right-24 z-0 h-80 w-80 rounded-full bg-red-500/15 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed top-1/3 -right-24 z-0 h-80 w-80 rounded-full bg-rose-400/20 blur-3xl"
         style={{ animationDelay: '-5s' }}
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-emerald-500/12 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-amber-300/15 blur-3xl"
         style={{ animationDelay: '-9s' }}
         aria-hidden="true"
       />
 
-      <ChristmasEffects snowCount={36} />
+      <ChristmasEffects snowCount={68} />
 
       {/* Privacy veil when tab loses focus */}
       {isBlurred && (
@@ -161,20 +161,20 @@ export default function App() {
 
         {screen === 'ending' && (
           <section className="animate-fade-slide relative z-20 w-full max-w-md px-3 sm:px-4">
-            <div className="rounded-3xl border border-amber-200/40 bg-[#FFFDF8]/92 p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-9">
-              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+            <div className="rounded-3xl border border-pink-200/80 bg-gradient-to-br from-[#FFF2F7] via-[#FFE6F0] to-[#FFD8E8] p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-9">
+              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
                 <TreePine className="h-6 w-6 stroke-[1.6]" />
               </div>
-              <p className="mb-3 text-xl leading-relaxed text-[#2C201E]">
+              <p className="mb-3 text-xl leading-relaxed text-[#3D1D2B]">
                 Giáng sinh an lành và thật ấm áp nhé, người thương của anh.
               </p>
-              <p className="font-sans-ui mb-7 text-sm leading-relaxed text-[#6E5C58]">
+              <p className="font-sans-ui mb-7 text-sm leading-relaxed text-[#7A4B5E]">
                 Còn món quà nhỏ sẽ sớm theo sau đến tay em nha.
               </p>
               <button
                 type="button"
                 onClick={handleExitToLock}
-                className="font-sans-ui inline-flex touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-[#C82333] via-[#D9383A] to-[#B91C1C] px-6 py-2.5 text-xs font-medium text-amber-50 shadow-md shadow-red-900/25 transition hover:brightness-110"
+                className="font-sans-ui inline-flex touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 px-6 py-2.5 text-xs font-medium text-white shadow-md shadow-rose-900/25 transition hover:brightness-105"
               >
                 Khép lại tấm thiệp
               </button>
