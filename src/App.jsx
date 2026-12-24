@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Flower2 } from 'lucide-react';
-import FallingPetals from './components/FallingPetals';
+import { TreePine } from 'lucide-react';
+import ChristmasEffects from './components/ChristmasEffects';
 import EnvelopeLock from './components/EnvelopeLock';
 import LetterReader from './components/LetterReader';
 import AdminPage from './components/AdminPage';
@@ -15,7 +15,7 @@ export default function App() {
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [isBlurred, setIsBlurred] = useState(false);
 
-  // Gentle copy/context/visibility protections for the letter view
+  // Gentle copy/context/visibility protections for the card view
   useEffect(() => {
     if (isAdminRoute) return;
 
@@ -68,7 +68,7 @@ export default function App() {
       }
 
       if (!Array.isArray(data.segments) || data.segments.length === 0) {
-        setError('Không tải được nội dung bức thư.');
+        setError('Không tải được nội dung tấm thiệp.');
         return;
       }
 
@@ -86,7 +86,6 @@ export default function App() {
     if (currentIndex < segments.length - 1) {
       setCurrentIndex((prev) => prev + 1);
     } else {
-      // Finished reading: clear segments so it cannot be re-read
       setSegments([]);
       setCurrentIndex(0);
       setScreen('ending');
@@ -109,30 +108,30 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top_left,_#FFFDF9_0%,_#FFEFE9_42%,_#FCE2DF_100%)]">
-      {/* Ambient drifting light orbs */}
+    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#1D3549_0%,_#112131_52%,_#09131D_100%)]">
+      {/* Warm Christmas ambient light orbs */}
       <div
-        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-rose-200/35 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-amber-400/15 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed top-1/3 -right-24 z-0 h-80 w-80 rounded-full bg-amber-200/30 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed top-1/3 -right-24 z-0 h-80 w-80 rounded-full bg-red-500/15 blur-3xl"
         style={{ animationDelay: '-5s' }}
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-pink-200/30 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-emerald-500/12 blur-3xl"
         style={{ animationDelay: '-9s' }}
         aria-hidden="true"
       />
 
-      <FallingPetals count={26} />
+      <ChristmasEffects snowCount={36} />
 
       {/* Privacy veil when tab loses focus */}
       {isBlurred && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFF9F5]/75 px-6 backdrop-blur-md">
-          <p className="font-sans-ui text-center text-sm text-[#7D6B6B]">
-            Bức thư đang tạm khép lại để giữ sự riêng tư...
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#09131D]/80 px-6 backdrop-blur-md">
+          <p className="font-sans-ui text-center text-sm text-amber-100/80">
+            Tấm thiệp đang tạm khép lại để giữ sự riêng tư...
           </p>
         </div>
       )}
@@ -144,7 +143,7 @@ export default function App() {
       >
         {screen === 'lock' && (
           <EnvelopeLock
-            hint="Gửi riêng em — nhập mật mã anh gửi để mở thư nhé"
+            hint="Nhập mật mã anh gửi để mở thiệp Giáng sinh nhé"
             onUnlock={handleUnlock}
             error={error}
             isUnlocking={isUnlocking}
@@ -161,23 +160,23 @@ export default function App() {
         )}
 
         {screen === 'ending' && (
-          <section className="animate-fade-slide relative z-20 w-full max-w-md px-4">
-            <div className="rounded-3xl border border-rose-100 bg-white/85 p-9 text-center shadow-[0_20px_50px_rgba(225,145,155,0.16)] backdrop-blur-md">
-              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-400">
-                <Flower2 className="h-6 w-6 stroke-[1.6]" />
+          <section className="animate-fade-slide relative z-20 w-full max-w-md px-3 sm:px-4">
+            <div className="rounded-3xl border border-amber-200/40 bg-[#FFFDF8]/92 p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-9">
+              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+                <TreePine className="h-6 w-6 stroke-[1.6]" />
               </div>
-              <p className="mb-3 text-xl leading-relaxed text-[#3B2F2F]">
-                Cảm ơn em đã đọc hết những dòng này.
+              <p className="mb-3 text-xl leading-relaxed text-[#2C201E]">
+                Giáng sinh an lành và thật ấm áp nhé, người thương của anh.
               </p>
-              <p className="font-sans-ui mb-7 text-sm leading-relaxed text-[#7D6B6B]">
-                Nếu em có muốn gọi anh thì hãy gọi nhé, hay cần một khoảng lặng riêng anh đều tôn trọng.
+              <p className="font-sans-ui mb-7 text-sm leading-relaxed text-[#6E5C58]">
+                Còn món quà nhỏ sẽ sớm theo sau đến tay em nha.
               </p>
               <button
                 type="button"
                 onClick={handleExitToLock}
-                className="font-sans-ui inline-flex items-center justify-center rounded-full bg-gradient-to-r from-rose-400 to-[#E88D8D] px-6 py-2.5 text-xs font-medium text-white shadow-md shadow-rose-200/70 transition hover:brightness-105"
+                className="font-sans-ui inline-flex touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-[#C82333] via-[#D9383A] to-[#B91C1C] px-6 py-2.5 text-xs font-medium text-amber-50 shadow-md shadow-red-900/25 transition hover:brightness-110"
               >
-                Khép lại bức thư
+                Khép lại tấm thiệp
               </button>
             </div>
           </section>

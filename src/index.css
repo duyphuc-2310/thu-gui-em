@@ -22,24 +22,56 @@
   }
 }
 
-@keyframes petalFall {
+@keyframes snowFall {
   0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
-  10% {
-    opacity: 0.88;
+  12% {
+    opacity: var(--snow-opacity, 0.85);
   }
   50% {
-    transform: translate3d(var(--sway-x, 35px), 50vh, 0) rotate(180deg) scale(1);
-    opacity: 0.82;
+    transform: translate3d(var(--sway-x, 28px), 50vh, 0) rotate(180deg);
+    opacity: var(--snow-opacity, 0.85);
   }
   90% {
-    opacity: 0.65;
+    opacity: 0.6;
   }
   100% {
-    transform: translate3d(calc(var(--sway-x, 35px) * -0.6), 110vh, 0) rotate(360deg) scale(0.85);
+    transform: translate3d(calc(var(--sway-x, 28px) * -0.5), 110vh, 0) rotate(360deg);
     opacity: 0;
+  }
+}
+
+@keyframes santaGlide {
+  0% {
+    transform: translate3d(-260px, 12px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(50vw, -10px, 0) rotate(2deg);
+    opacity: 0.95;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 260px), 10px, 0) rotate(-1deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
   }
 }
 
@@ -85,8 +117,16 @@
   }
 }
 
-.animate-petal {
-  animation: petalFall var(--duration, 11s) linear var(--delay, 0s) infinite;
+.animate-snow {
+  animation: snowFall var(--duration, 11s) linear var(--delay, 0s) infinite;
+}
+
+.animate-santa {
+  animation: santaGlide 22s linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-dur, 3s) ease-in-out var(--twinkle-delay, 0s) infinite;
 }
 
 .animate-float-slow {
