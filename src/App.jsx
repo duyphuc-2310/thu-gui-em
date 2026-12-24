@@ -109,24 +109,29 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#FFF9FB_0%,_#FDE3EE_48%,_#F7C6DA_100%)]">
-      {/* Soft pastel Christmas ambient light orbs */}
+    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#FFF9FB_0%,_#FFE0EC_40%,_#FBC2D9_78%,_#F5A9C8_100%)]">
+      {/* Richer pastel Christmas & aurora bokeh orbs */}
       <div
-        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-white/60 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-white/70 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed top-1/3 -right-24 z-0 h-80 w-80 rounded-full bg-rose-200/45 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed top-1/4 -right-24 z-0 h-96 w-96 rounded-full bg-rose-300/45 blur-3xl"
         style={{ animationDelay: '-5s' }}
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-amber-100/50 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-amber-200/45 blur-3xl"
         style={{ animationDelay: '-9s' }}
         aria-hidden="true"
       />
+      <div
+        className="animate-orb-slow pointer-events-none fixed top-1/2 left-1/3 z-0 h-72 w-72 rounded-full bg-fuchsia-200/35 blur-3xl"
+        style={{ animationDelay: '-3s' }}
+        aria-hidden="true"
+      />
 
-      <ChristmasEffects snowCount={64} />
+      <ChristmasEffects snowCount={105} />
       <ChristmasAudio shouldAutoPlay={screen === 'reader'} />
 
       {/* Privacy veil when tab loses focus */}

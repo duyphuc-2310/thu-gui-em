@@ -122,7 +122,32 @@
 }
 
 .animate-santa {
-  animation: santaGlide 22s linear infinite;
+  animation: santaGlide var(--santa-dur, 16s) linear var(--santa-delay, 0s) infinite;
+}
+
+@keyframes santaGlideReverse {
+  0% {
+    transform: translate3d(calc(100vw + 240px), 8px, 0) scaleX(-1) rotate(-2deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(45vw, -10px, 0) scaleX(-1) rotate(2deg);
+    opacity: 0.92;
+  }
+  92% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(-240px, 10px, 0) scaleX(-1) rotate(-1deg);
+    opacity: 0;
+  }
+}
+
+.animate-santa-reverse {
+  animation: santaGlideReverse var(--santa-dur, 19s) linear var(--santa-delay, -7s) infinite;
 }
 
 .animate-twinkle {
