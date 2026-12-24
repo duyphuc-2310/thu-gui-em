@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { TreePine } from 'lucide-react';
 import ChristmasEffects from './components/ChristmasEffects';
+import ChristmasAudio from './components/ChristmasAudio';
 import EnvelopeLock from './components/EnvelopeLock';
 import LetterReader from './components/LetterReader';
 import AdminPage from './components/AdminPage';
@@ -126,6 +127,7 @@ export default function App() {
       />
 
       <ChristmasEffects snowCount={64} />
+      <ChristmasAudio shouldAutoPlay={screen === 'reader'} />
 
       {/* Privacy veil when tab loses focus */}
       {isBlurred && (
