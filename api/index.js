@@ -59,19 +59,13 @@ export default async function handler(req, res) {
       [normalized]
     );
     if (!rows.length) {
-      return res.status(404).json({ message: 'Hình như chưa đúng mật mã rồi, em thử lại nhé.' });
-    }
-    if (rows[0].used_at !== null) {
-      return res.status(403).json({ message: 'Thư đã được đọc và mật mã đã vô hiệu hóa.' });
+      return res.status(404).json({ message: 'Mật mã chưa đúng hoặc đã hết hiệu lực.' });
     }
 
-    const [upd] = await db.query(
-      'UPDATE passcodes SET used_at = ? WHERE id = ? AND used_at IS NULL',
+    await db.query(
+      'UPDATE passcodes SET used_at = ? WHERE id = ?',
       [Date.now(), rows[0].id]
     );
-    if (upd.affectedRows === 0) {
-      return res.status(403).json({ message: 'Thư đã được đọc và mật mã đã vô hiệu hóa.' });
-    }
 
     return res.status(200).json({ segments: LETTER_SEGMENTS });
   }

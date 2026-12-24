@@ -36,12 +36,7 @@ app.post('/api/unlock', async (req, res) => {
     if (result.status === 'not_found') {
       return res
         .status(404)
-        .json({ message: 'Hình như chưa đúng mật mã rồi, em thử lại nhé.' });
-    }
-    if (result.status === 'already_used') {
-      return res.status(403).json({
-        message: 'Thư đã được đọc và mật mã đã vô hiệu hóa.',
-      });
+        .json({ message: 'Mật mã chưa đúng hoặc đã hết hiệu lực.' });
     }
 
     return res.json({ segments: LETTER_SEGMENTS });

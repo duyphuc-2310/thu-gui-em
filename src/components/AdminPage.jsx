@@ -175,10 +175,9 @@ export default function AdminPage() {
         {/* Header */}
         <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-white px-6 py-4 shadow-sm">
           <div>
-            <h1 className="text-lg font-semibold">Quản lý mật mã đọc 1 lần</h1>
+            <h1 className="text-lg font-semibold">Quản lý mật mã mở thiệp</h1>
             <p className="text-xs text-[#7D6B6B]">
-              Còn <strong>{unusedCount}</strong> mã chưa dùng / Tổng{' '}
-              {passcodes.length} mã
+              Đang có <strong>{passcodes.length}</strong> mã hoạt động (xóa mã khi muốn ngưng cho xem)
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -286,42 +285,40 @@ export default function AdminPage() {
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                             isUsed
-                              ? 'bg-stone-100 text-stone-500'
-                              : 'bg-emerald-50 text-emerald-600'
+                              ? 'bg-emerald-50 text-emerald-600'
+                              : 'bg-sky-50 text-sky-600'
                           }`}
                         >
-                          {isUsed ? 'Đã dùng' : 'Chưa dùng'}
+                          {isUsed ? 'Đã từng mở' : 'Đang hoạt động'}
                         </span>
                       </div>
                       <p className="mt-0.5 text-xs text-[#8C7A7A]">
                         {item.note || 'Không có ghi chú'}
                         {isUsed &&
-                          ` • Đã mở lúc ${new Date(item.used_at).toLocaleString(
+                          ` • Mở gần nhất lúc ${new Date(item.used_at).toLocaleString(
                             'vi-VN'
                           )}`}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {!isUsed && (
-                        <button
-                          type="button"
-                          onClick={() => handleCopy(item.id, item.code)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs text-[#7D6B6B] hover:bg-rose-50"
-                        >
-                          {copiedId === item.id ? (
-                            <>
-                              <Check className="h-3.5 w-3.5 text-emerald-500" />
-                              <span>Đã chép</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              <span>Chép</span>
-                            </>
-                          )}
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(item.id, item.code)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs text-[#7D6B6B] hover:bg-rose-50"
+                      >
+                        {copiedId === item.id ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-500" />
+                            <span>Đã chép</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Chép</span>
+                          </>
+                        )}
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(item.id)}

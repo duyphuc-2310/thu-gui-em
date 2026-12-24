@@ -82,7 +82,6 @@ export async function consumePasscode(code) {
     const store = readLocalStore();
     const item = store.passcodes.find((p) => p.code === normalized);
     if (!item) return { status: 'not_found' };
-    if (item.used_at !== null) return { status: 'already_used' };
 
     item.used_at = now;
     writeLocalStore(store);
@@ -90,17 +89,15 @@ export async function consumePasscode(code) {
   }
 
   const [rows] = await pool.query(
-    'SELECT id, used_at FROM passcodes WHERE code = ? LIMIT 1',
+    'SELECT id FROM passcodes WHERE code = ? LIMIT 1',
     [normalized]
   );
   if (!rows.length) return { status: 'not_found' };
-  if (rows[0].used_at !== null) return { status: 'already_used' };
 
-  const [updateRes] = await pool.query(
-    'UPDATE passcodes SET used_at = ? WHERE id = ? AND used_at IS NULL',
-    [now, rows[0].id]
-  );
-  if (updateRes.affectedRows === 0) return { status: 'already_used' };
+  await pool.query('UPDATE passcodes SET used_at = ? WHERE id = ?', [
+    now,
+    rows[0].id,
+  ]);
 
   return { status: 'ok' };
 }
