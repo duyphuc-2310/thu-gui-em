@@ -142,7 +142,7 @@ export default function App() {
       )}
 
       <main
-        className={`relative z-20 flex min-h-dvh w-full items-center justify-center px-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] transition duration-300 sm:py-10 ${
+        className={`relative z-20 flex min-h-dvh w-full items-center justify-center px-1 pt-12 pb-[max(4.5rem,env(safe-area-inset-bottom))] transition duration-300 sm:py-10 ${
           isBlurred ? 'blur-md' : ''
         }`}
       >
@@ -176,21 +176,21 @@ export default function App() {
               <p className="font-sans-ui mb-7 text-sm leading-relaxed text-[#85586A]">
                 Còn món quà nhỏ sẽ sớm theo sau đến tay em nha.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="mx-auto flex w-full max-w-[270px] flex-col gap-2.5 sm:max-w-none sm:flex-row sm:justify-center sm:gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     setCurrentIndex(0);
                     setScreen('reader');
                   }}
-                  className="font-sans-ui inline-flex touch-manipulation items-center justify-center rounded-full border border-pink-200 bg-white/80 px-5 py-2.5 text-xs font-medium text-[#7A4B5E] transition hover:bg-white hover:text-[#4A2535]"
+                  className="font-sans-ui inline-flex w-full touch-manipulation items-center justify-center rounded-full border border-pink-200 bg-white/80 px-5 py-3 text-xs font-medium text-[#7A4B5E] transition hover:bg-white hover:text-[#4A2535] sm:w-auto sm:py-2.5"
                 >
                   Đọc lại từ đầu
                 </button>
                 <button
                   type="button"
                   onClick={handleExitToLock}
-                  className="font-sans-ui inline-flex touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-6 py-2.5 text-xs font-medium text-white shadow-lg shadow-rose-300/55 transition hover:brightness-105"
+                  className="font-sans-ui inline-flex w-full touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-6 py-3 text-xs font-medium text-white shadow-lg shadow-rose-300/55 transition hover:brightness-105 sm:w-auto sm:py-2.5"
                 >
                   Khép lại tấm thiệp
                 </button>

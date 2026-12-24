@@ -114,19 +114,19 @@ export default function ChristmasEffects({ snowCount = 105 }) {
           className="animate-santa absolute top-9 left-0 sm:top-11"
           style={{ '--santa-dur': '14s', '--santa-delay': '0s' }}
         >
-          <SleighSvg className="w-36 sm:w-48" />
+          <SleighSvg className="w-28 sm:w-48" />
         </div>
         <div
-          className="animate-santa-reverse absolute top-24 left-0 sm:top-28"
+          className="animate-santa-reverse absolute top-20 left-0 sm:top-28"
           style={{ '--santa-dur': '17s', '--santa-delay': '-5s' }}
         >
-          <SleighSvg className="w-28 opacity-85 sm:w-40" />
+          <SleighSvg className="w-24 opacity-85 sm:w-40" />
         </div>
         <div
           className="animate-santa absolute top-14 left-0 sm:top-18"
           style={{ '--santa-dur': '20s', '--santa-delay': '-10s' }}
         >
-          <SleighSvg className="w-32 opacity-90 sm:w-44" />
+          <SleighSvg className="w-26 opacity-90 sm:w-44" />
         </div>
 
         {/* Background Snowflakes */}
@@ -162,14 +162,14 @@ export default function ChristmasEffects({ snowCount = 105 }) {
           ))}
 
         {/* Cute Santa holding Gift & Pink Letter */}
-        <div className="animate-float-slow absolute bottom-3 left-2 z-10 opacity-95 sm:bottom-6 sm:left-6">
+        <div className="animate-float-slow absolute bottom-2 left-2 z-10 opacity-95 sm:bottom-6 sm:left-6">
           <svg
             width="118"
             height="128"
             viewBox="0 0 118 128"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-20 drop-shadow-[0_8px_16px_rgba(190,75,115,0.25)] sm:w-28"
+            className="w-16 drop-shadow-[0_8px_16px_rgba(190,75,115,0.25)] sm:w-28"
           >
             <rect x="41" y="106" width="14" height="10" rx="4" fill="#374151" />
             <rect x="61" y="106" width="14" height="10" rx="4" fill="#374151" />

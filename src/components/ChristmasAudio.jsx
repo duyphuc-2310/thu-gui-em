@@ -190,7 +190,7 @@ export default function ChristmasAudio({ shouldAutoPlay }) {
         type="button"
         onClick={handleToggle}
         aria-label={isPlaying ? 'Tắt nhạc Giáng sinh' : 'Bật nhạc Giáng sinh'}
-        className="font-sans-ui fixed top-4 right-4 z-40 inline-flex touch-manipulation items-center gap-1.5 rounded-full border border-white/85 bg-white/75 px-3.5 py-2 text-xs font-medium text-[#7A4B5E] shadow-sm backdrop-blur-md transition hover:bg-white hover:text-[#4A2535]"
+        className="font-sans-ui fixed top-3 right-3 z-40 inline-flex touch-manipulation items-center gap-1.5 rounded-full border border-white/85 bg-white/75 px-3 py-1.5 text-[11px] font-medium text-[#7A4B5E] shadow-sm backdrop-blur-md transition hover:bg-white hover:text-[#4A2535] sm:top-4 sm:right-4 sm:px-3.5 sm:py-2 sm:text-xs"
       >
         {isPlaying ? (
           <>
