@@ -108,29 +108,29 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#3B1C32_0%,_#241122_52%,_#120812_100%)]">
-      {/* Warm pink & Christmas ambient light orbs */}
+    <div className="relative min-h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#FFF9FB_0%,_#FDE3EE_48%,_#F7C6DA_100%)]">
+      {/* Soft pastel Christmas ambient light orbs */}
       <div
-        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-pink-400/20 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -top-24 -left-24 z-0 h-96 w-96 rounded-full bg-white/60 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed top-1/3 -right-24 z-0 h-80 w-80 rounded-full bg-rose-400/20 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed top-1/3 -right-24 z-0 h-80 w-80 rounded-full bg-rose-200/45 blur-3xl"
         style={{ animationDelay: '-5s' }}
         aria-hidden="true"
       />
       <div
-        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-amber-300/15 blur-3xl"
+        className="animate-orb-slow pointer-events-none fixed -bottom-24 left-1/4 z-0 h-96 w-96 rounded-full bg-amber-100/50 blur-3xl"
         style={{ animationDelay: '-9s' }}
         aria-hidden="true"
       />
 
-      <ChristmasEffects snowCount={68} />
+      <ChristmasEffects snowCount={64} />
 
       {/* Privacy veil when tab loses focus */}
       {isBlurred && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#09131D]/80 px-6 backdrop-blur-md">
-          <p className="font-sans-ui text-center text-sm text-amber-100/80">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFF5F8]/80 px-6 backdrop-blur-md">
+          <p className="font-sans-ui text-center text-sm text-[#7A4B5E]">
             Tấm thiệp đang tạm khép lại để giữ sự riêng tư...
           </p>
         </div>
@@ -161,20 +161,20 @@ export default function App() {
 
         {screen === 'ending' && (
           <section className="animate-fade-slide relative z-20 w-full max-w-md px-3 sm:px-4">
-            <div className="rounded-3xl border border-pink-200/80 bg-gradient-to-br from-[#FFF2F7] via-[#FFE6F0] to-[#FFD8E8] p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-9">
-              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+            <div className="rounded-[2rem] border border-white/85 bg-gradient-to-br from-white/75 via-[#FFF0F6]/72 to-[#FFE1EE]/78 p-7 text-center shadow-[0_24px_65px_rgba(214,98,136,0.2)] ring-1 ring-pink-200/60 backdrop-blur-2xl sm:p-9">
+              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100/80 text-rose-500">
                 <TreePine className="h-6 w-6 stroke-[1.6]" />
               </div>
-              <p className="mb-3 text-xl leading-relaxed text-[#3D1D2B]">
+              <p className="mb-3 text-xl leading-relaxed text-[#4A2535]">
                 Giáng sinh an lành và thật ấm áp nhé, người thương của anh.
               </p>
-              <p className="font-sans-ui mb-7 text-sm leading-relaxed text-[#7A4B5E]">
+              <p className="font-sans-ui mb-7 text-sm leading-relaxed text-[#85586A]">
                 Còn món quà nhỏ sẽ sớm theo sau đến tay em nha.
               </p>
               <button
                 type="button"
                 onClick={handleExitToLock}
-                className="font-sans-ui inline-flex touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 px-6 py-2.5 text-xs font-medium text-white shadow-md shadow-rose-900/25 transition hover:brightness-105"
+                className="font-sans-ui inline-flex touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-6 py-2.5 text-xs font-medium text-white shadow-lg shadow-rose-300/55 transition hover:brightness-105"
               >
                 Khép lại tấm thiệp
               </button>
